@@ -23,10 +23,14 @@ export default class HashMap {
 
         let index = hashcode % this.capacity
 
-        console.log("Key: " + key)
-        console.log("Value: " + value)
-        console.log("Index: " + index)
-        console.log("Hashcode: " + hashcode)
+        if (index < 0 || index >= this.capacity) {
+            throw new Error("Trying to access index out of bounds" + index);
+        }
+
+        //console.log("Key: " + key)
+        //console.log("Value: " + value)
+        //console.log("Index: " + index)
+        //console.log("Hashcode: " + hashcode)
 
         if(this.buckets[index] == undefined){
             let linkedList = new LinkedList()
@@ -34,18 +38,64 @@ export default class HashMap {
             this.buckets[index] = linkedList
         } else {
             let linkedlist = this.buckets[index];
-            console.log(linkedlist)
+            //console.log(linkedlist)
             if(linkedlist.containsKey(key)){
                 let index = linkedlist.findByKey()
                 let node = linkedlist.at(index)
-                console.log(node)
+                //console.log(node)
                 node.changeValue = value
-                console.log("Duplicate")
+                //console.log("Duplicate")
             } else {
                 linkedlist.append(value,key)
             }
         }
 
-        console.dir(this.buckets,{depth: null})
+        //console.dir(this.buckets,{depth: null})
+    }
+
+    get(key){
+        let hashcode = this.hash(key)
+        let index = hashcode % this.capacity
+
+        let bucket = this.buckets[index]
+        if(bucket == undefined){
+            return null
+        }
+        let nodeIndex = bucket.findByKey(key);
+        let node = bucket.at(nodeIndex)
+        //console.log(node)
+    }
+    has(key){
+        const HASH_CODE = this.hash(key);
+        let index = HASH_CODE % this.capacity
+
+        if (this.buckets[index] == undefined || this.buckets[index].containsKey(key) == false){
+            return false
+        }
+        return true
+    }
+    remove(key){
+        if (this.has(key) == false){
+            return false
+        }
+
+        let hashcode = this.hash(key)
+        let bucketIndex = hashcode % this.capacity
+        let bucket = this.buckets[bucketIndex]
+        
+        let nodeIndex = bucket.findByKey(key)
+        bucket.removeAt(nodeIndex)
+        return true
+    }
+    length(){
+        let totalbuckets = 0;
+        this.buckets.forEach(element => {
+            totalbuckets += element.size()
+        });
+        console.log(totalbuckets)
+        return totalbuckets
+    }
+    clear(){
+        this.buckets = []
     }
 }
