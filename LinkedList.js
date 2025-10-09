@@ -182,5 +182,36 @@ export default class LinkedList{
         let nextnode = this.at(index + 1)
         previousnode.nextNode = nextnode
     }
+
+    allKeys(){
+        const keys = []
+        let currentnode = this.headnode
+        while(currentnode){
+            keys.push(currentnode.key)
+            currentnode = currentnode.nextNode
+        }
+        return keys
+    }
+
+    allValues(){
+        const values = []
+        let currentnode = this.headnode
+        while(currentnode){
+            values.push(currentnode.value)
+            currentnode = currentnode.nextNode
+        }
+        return values
+    }
+
+    keyValuePairs(){
+        const pairs = [];
+        let currentnode = this.headnode
+        while(currentnode){
+            let keyValuePair = [currentnode.key, currentnode.value]
+            pairs.push(keyValuePair)
+            currentnode = currentnode.nextNode
+        }
+        return pairs
+    }
 }
 // You need to set previous node nextnode property to appened node.

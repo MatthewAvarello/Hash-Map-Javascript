@@ -98,4 +98,30 @@ export default class HashMap {
     clear(){
         this.buckets = []
     }
+    keys(){
+        const totalKeys = [];
+        this.buckets.forEach(bucket => {
+            let keys = bucket.allKeys()
+            totalKeys.push(...keys)
+        });
+        return totalKeys
+    }
+    values(){
+        const totalValues = [];
+        this.buckets.forEach(bucket => {
+            let values = bucket.allValues()
+            totalValues.push(...values)
+        });
+        return totalValues
+    }
+    entries(){
+        const totalPairs = [];
+        this.buckets.forEach(bucket =>{
+            let pairs = bucket.keyValuePairs()
+            pairs.forEach(pair => {
+                totalPairs.push(pair)
+            })
+        })
+        return totalPairs
+    }
 }
