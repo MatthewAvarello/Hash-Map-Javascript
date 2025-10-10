@@ -28,6 +28,7 @@ hashMap.set("discount", 15);
 hashMap.set("language", "English");
 hashMap.set("face",56)
 hashMap.set("version", "1.0.3");
+hashMap.log()
 hashMap.get("age")
 console.log(hashMap.keys())
 console.log(hashMap.values())

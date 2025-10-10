@@ -26,6 +26,23 @@ export default class HashMap {
         if (index < 0 || index >= this.capacity) {
             throw new Error("Trying to access index out of bounds" + index);
         }
+        
+        if (this.length() / this.capacity > this.LOAD_FACTOR){
+            console.log("Resize Needed")
+            console.log("Current length: " + this.length())
+
+            const entries = this.entries()
+
+            this.capacity = this.capacity * 2
+            this.clear()
+            entries.forEach(element => {
+                let key = element[0];
+                let value = element[1]
+
+                this.set(key,value)
+            })
+
+        }
 
         //console.log("Key: " + key)
         //console.log("Value: " + value)
@@ -57,6 +74,10 @@ export default class HashMap {
         let hashcode = this.hash(key)
         let index = hashcode % this.capacity
 
+        if (index < 0 || index >= this.capacity) {
+            throw new Error("Trying to access index out of bounds" + index);
+        }
+
         let bucket = this.buckets[index]
         if(bucket == undefined){
             return null
@@ -68,6 +89,10 @@ export default class HashMap {
     has(key){
         const HASH_CODE = this.hash(key);
         let index = HASH_CODE % this.capacity
+
+        if (index < 0 || index >= this.capacity) {
+            throw new Error("Trying to access index out of bounds" + index);
+        }
 
         if (this.buckets[index] == undefined || this.buckets[index].containsKey(key) == false){
             return false
@@ -123,5 +148,8 @@ export default class HashMap {
             })
         })
         return totalPairs
+    }
+    log(){
+        console.dir(this.buckets,{depth: null})
     }
 }
